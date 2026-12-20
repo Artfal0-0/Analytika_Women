@@ -36,7 +36,32 @@ $routes->get('areas/ciencia-datos', 'SeccionesController::areaCienciaDatos', $so
 $routes->get('areas/investigacion', 'SeccionesController::areaInvestigacion', $soloLogueados);
 $routes->get('areas/formacion', 'SeccionesController::areaFormacion', $soloLogueados);
 $routes->get('areas/consultoria', 'SeccionesController::areaConsultoria', $soloLogueados);
-$routes->get('areas/responsabilidad-social', 'SeccionesController::areaResponsabilidadSocial', $soloLogueados);
+$routes->get('areas/responsabilidad-social', 'ResponsabilidadSocialController::index', $soloLogueados);
+
+// =========================================================
+// RESPONSABILIDAD SOCIAL - DENUNCIA VIOLENCIA DE GÉNERO
+// =========================================================
+$soloGestoresRS = ['filter' => 'role:admin,investigacion'];
+
+// Formulario de denuncia y confirmación (acceso: todos los roles logueados)
+$routes->get('responsabilidad-social', 'ResponsabilidadSocialController::index', $soloLogueados);
+$routes->get('responsabilidad-social/denuncia', 'ResponsabilidadSocialController::formularioDenuncia', $soloLogueados);
+$routes->post('responsabilidad-social/denuncia/guardar', 'ResponsabilidadSocialController::guardarDenuncia', $soloLogueados);
+$routes->get('responsabilidad-social/denuncia/confirmacion/(:num)', 'ResponsabilidadSocialController::confirmacionDenuncia/$1', $soloLogueados);
+
+// Mantenimiento de preguntas del cuestionario único (admin e investigación)
+$routes->get('responsabilidad-social/preguntas', 'ResponsabilidadSocialController::preguntasIndex', $soloGestoresRS);
+$routes->get('responsabilidad-social/preguntas/nueva', 'ResponsabilidadSocialController::preguntaForm', $soloGestoresRS);
+$routes->get('responsabilidad-social/preguntas/editar/(:num)', 'ResponsabilidadSocialController::preguntaForm/$1', $soloGestoresRS);
+$routes->post('responsabilidad-social/preguntas/guardar', 'ResponsabilidadSocialController::preguntaGuardar', $soloGestoresRS);
+$routes->post('responsabilidad-social/preguntas/estado/(:num)', 'ResponsabilidadSocialController::preguntaToggle/$1', $soloGestoresRS);
+$routes->post('responsabilidad-social/preguntas/eliminar/(:num)', 'ResponsabilidadSocialController::preguntaEliminar/$1', $soloGestoresRS);
+
+// Consulta de registros, recuperación de evidencias y tablero estadístico (admin e investigación)
+$routes->get('responsabilidad-social/registros', 'ResponsabilidadSocialController::registrosIndex', $soloGestoresRS);
+$routes->get('responsabilidad-social/registros/(:num)', 'ResponsabilidadSocialController::registroDetalle/$1', $soloGestoresRS);
+$routes->get('responsabilidad-social/evidencia/descargar/(:num)', 'ResponsabilidadSocialController::descargarEvidencia/$1', $soloGestoresRS);
+$routes->get('responsabilidad-social/estadisticas', 'ResponsabilidadSocialController::estadisticas', $soloGestoresRS);
 
 // =========================================================
 // CONTACTO (acceso: todos los roles)
