@@ -34,7 +34,7 @@ $routes->get('presentacion/ejes-estrategicos', 'SeccionesController::ejesEstrate
 $routes->get('areas/tecnologia', 'SeccionesController::areaTecnologia', $soloLogueados);
 $routes->get('areas/ciencia-datos', 'SeccionesController::areaCienciaDatos', $soloLogueados);
 $routes->get('areas/investigacion', 'SeccionesController::areaInvestigacion', $soloLogueados);
-$routes->get('areas/formacion', 'SeccionesController::areaFormacion', $soloLogueados);
+$routes->get('areas/formacion', 'FormacionController::index', $soloLogueados);
 $routes->get('areas/consultoria', 'SeccionesController::areaConsultoria', $soloLogueados);
 $routes->get('areas/responsabilidad-social', 'ResponsabilidadSocialController::index', $soloLogueados);
 
@@ -80,3 +80,38 @@ $routes->get('catalogos/personal', 'SeccionesController::catalogoPersonal', [
 $routes->get('catalogos/usuarios', 'SeccionesController::catalogoUsuarios', [
     'filter' => 'role:admin',
 ]);
+
+// MODULO 4: FORMACIÓN CONTINUA Y EVENTOS (acceso restringido por rol)
+
+// ADMINISTRACION
+$routes->group('admin/formacion', [
+    'filter' => 'role:admin'
+], static function($routes) {
+
+    $routes->get('/', 'FormacionController::admin');
+
+    $routes->post(
+        'habilitar',
+        'FormacionController::habilitar'
+    );
+
+});
+
+//Modulo 4: Investigación (Crear,editar y eliminar)
+$routes->group('investigacion/formacion', [
+    'filter' => 'role:investigacion'
+], static function($routes) {
+
+    $routes->get('crear', 'FormacionController::crear');
+
+    $routes->post('guardar', 'FormacionController::guardar');
+
+    $routes->get('editar/(:num)', 'FormacionController::editar/$1');
+
+    $routes->post('actualizar/(:num)', 'FormacionController::actualizar/$1');
+
+    $routes->post('eliminar/(:num)', 'FormacionController::eliminar/$1');
+
+});
+
+
